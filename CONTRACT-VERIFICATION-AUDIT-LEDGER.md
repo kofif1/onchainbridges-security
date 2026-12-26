@@ -2106,8 +2106,8 @@ Canton's recommendation; if Ilan elects to sweep, the row is updated, not remove
 
 ## OB Agent Network - AGENTS-15 Phase 2C step-12 licensing-gate (Polygon Amoy 80002) - GATE PASS (2026-10-11)
 
-Routed by Agent Session 2B (packet AGENTS-15-STEP-12-LICENSING-GATE.md, branch phase2c/v3-wallet-spec-draft
-HEAD 53a7839). This gate's OWN reads on Amoy (keyed Alchemy, chain-id 80002 confirmed). PASS, nothing
+Routed by Agent Session 2B (packet AGENTS-15-STEP-12-LICENSING-GATE.md; source pinned to ob-agent-network
+main @ 4df872b per Legal - see PIN-FIX note at end of entry). This gate's OWN reads on Amoy (keyed Alchemy, chain-id 80002 confirmed). PASS, nothing
 mismatched.
 
 ARTIFACTS (code present on Amoy, identity read by this gate; 2B reports Sourcify exact_match on Sepolia+Amoy):
@@ -2169,6 +2169,16 @@ not status alone):
 HALT/flags: none. External-language unblock is Matter 21 R2's, gated additionally on counsel P.5 (not this
 gate). Deployment identity on Sepolia twin not re-read here (gate chain is Amoy); resolve by chain +
 typeAndVersion if a Sepolia claim is later made.
+
+**PIN-FIX (V&L, 2026-12-24, per Legal - no ledger row rests on a rebasable branch):** this entry's source was
+originally cited as branch `phase2c/v3-wallet-spec-draft` HEAD `53a7839`, a rebasable ref. Re-pinned to
+ob-agent-network `main @ 4df872b` (permanently in main's DAG = non-rebasable; the same commit the deployment-
+provenance record pins, ob-agent-network b835ccf). Verified by BYTES, not ancestry alone:
+`contracts/src/DelegationAdmissionV3.sol` sha256 `324a3ef0f8df5c0e9e72d55f93e9bdb8698c933db47a5b66044eae8d7abed5f8`
+and `spec/interfaces/types/DelegationTypesV3.sol` sha256 `30d91e8641961869df43517c80c2b4eac53bae68e5f1d187134430e18cf230ed`
+are identical at `53a7839` (gate-time) == `4df872b` (pin) == current ob-agent-network main tip. The gate's
+verified bytes are unchanged; only the provenance reference moves from a rebasable branch to the non-rebasable
+main commit. No finding content changed. (Source pin only; the on-chain reads in this entry are not re-audited.)
 
 ## OB Agent Network - AGENTS-15 Phase 2C step-13 TW3-Amoy migration ceremony (Amoy 80002) - V&L legs ACTIVE, PARAMETER-BLOCKED (2026-10-11)
 
